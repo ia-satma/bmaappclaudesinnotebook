@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CONGRESO BMA 2026 - Estilos Globales
+   ============================================ */
+
+:root {
+  --bma-primary: #1e3a5f;
+  --bma-secondary: #c9a227;
+  --bma-accent: #2d5a87;
+  --bma-dark: #0f1f33;
+  --bma-light: #f8fafc;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bma-accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bma-primary);
+}
+
+/* Clases utilitarias personalizadas */
+@layer components {
+  /* Bento Grid Container */
+  .bento-grid {
+    @apply grid gap-4 p-4;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  /* Bento Card base */
+  .bento-card {
+    @apply relative overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300;
+    @apply hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .bento-card-sm {
+    @apply bento-card min-h-[120px];
+  }
+
+  .bento-card-md {
+    @apply bento-card min-h-[200px] col-span-2;
+  }
+
+  .bento-card-lg {
+    @apply bento-card min-h-[280px] col-span-2 row-span-2;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply backdrop-blur-md bg-white/70 border border-white/20;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-md bg-bma-dark/70 border border-white/10;
+  }
+
+  /* Botones BMA */
+  .btn-bma-primary {
+    @apply px-6 py-3 bg-bma-primary text-white font-semibold rounded-xl;
+    @apply hover:bg-bma-accent transition-colors duration-200;
+    @apply active:scale-95 transform;
+  }
+
+  .btn-bma-secondary {
+    @apply px-6 py-3 bg-bma-secondary text-bma-dark font-semibold rounded-xl;
+    @apply hover:bg-yellow-500 transition-colors duration-200;
+    @apply active:scale-95 transform;
+  }
+
+  .btn-bma-outline {
+    @apply px-6 py-3 border-2 border-bma-primary text-bma-primary font-semibold rounded-xl;
+    @apply hover:bg-bma-primary hover:text-white transition-colors duration-200;
+  }
+
+  /* Cards de networking (swipeable) */
+  .network-card {
+    @apply absolute w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden;
+    @apply touch-pan-y;
+    will-change: transform;
+  }
+
+  /* Input estilizado */
+  .input-bma {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200;
+    @apply focus:border-bma-primary focus:ring-2 focus:ring-bma-primary/20 outline-none;
+    @apply transition-all duration-200;
+  }
+
+  /* Badge de estado */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-live {
+    @apply badge bg-red-100 text-red-800;
+  }
+
+  .badge-upcoming {
+    @apply badge bg-blue-100 text-blue-800;
+  }
+
+  .badge-vip {
+    @apply badge bg-bma-secondary/20 text-bma-secondary;
+  }
+
+  /* Timeline de agenda */
+  .timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-gray-200 last:border-l-0 last:pb-0;
+  }
+
+  .timeline-dot {
+    @apply absolute left-[-9px] w-4 h-4 rounded-full bg-bma-primary border-4 border-white;
+  }
+
+  .timeline-dot-active {
+    @apply timeline-dot bg-bma-secondary animate-pulse-soft;
+  }
+}
+
+/* Animaciones para swipe */
+@layer utilities {
+  .swipe-hint {
+    animation: swipeHint 2s ease-in-out infinite;
+  }
+
+  @keyframes swipeHint {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+  }
+}
+
+/* Safe area para móviles con notch */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Modo offline indicator */
+.offline-indicator {
+  @apply fixed top-0 left-0 right-0 bg-yellow-500 text-yellow-900 text-center py-1 text-sm font-medium z-50;
+  @apply transform -translate-y-full transition-transform duration-300;
+}
+
+.offline-indicator.visible {
+  @apply translate-y-0;
+}
